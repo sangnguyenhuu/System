@@ -1,0 +1,189 @@
+// src/app/sidebar/sidebar.component.scss
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0f4ed6 0%, #023a9e 100%);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  color: white;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  font-family: 'Roboto', sans-serif;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  padding-bottom: 120px;
+  scroll-behavior: smooth;
+}
+
+.menu-list { padding: 10px 0; }
+
+
+/* === MENU CẤP 1 === */
+.menu-item {
+  &.expanded {
+    .arrow { transform: rotate(180deg); }
+    > .submenu { max-height: 8000px; }
+  }
+  cursor: pointer;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+
+  &:hover { background: #43e20a; }
+
+  .material-icons { font-size: 20px; margin-right: 12px; }
+  .label { flex: 1; font-weight: 500; font-size: 16px; }
+  .arrow { font-size: 18px; transition: transform 0.2s ease; }
+}
+
+/* === HIỆU ỨNG MỞ SUBMENU === */
+.submenu,
+.submenu-level-3 {
+  background: #0f172a;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.menu-item.expanded > .submenu { max-height: 8000px; }
+.submenu-item.expanded > .submenu-level-3 { max-height: 4000px; }
+
+/* === CẤP 2 & CẤP 2 LINK: GỘP CHUNG (trùng 100%) === */
+.submenu-header,
+.submenu-link {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 8px 48px;
+  font-size: 15px;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #1e293b;
+    color: #11ea61;
+  }
+
+  &.active {
+    background: #1e40af;
+    color: white;
+    font-weight: 500;
+  }
+
+  .sub-icon {
+    font-size: 16px;
+    margin-right: 8px;
+    color: #94a3b8;
+  }
+
+  .arrow {
+    margin-left: auto;
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+}
+
+/* Chỉ riêng .submenu-link (không có submenu) thì thêm cursor pointer */
+.submenu-link {
+  cursor: pointer;
+}
+
+/* Xoay mũi tên khi mở submenu cấp 2 */
+.submenu-item.expanded .submenu-header .arrow {
+  transform: rotate(180deg);
+}
+
+/* Thụt lề cho menu có submenu (Quản lý hàng RCRW) */
+.submenu-item.has-submenu .submenu-header {
+  padding-left: 48px;
+}
+
+/* === CẤP 3: MENU CON CỦA RCRW === */
+.submenu-item-level-3 {
+  display: flex;
+  align-items: center;
+  padding: 7px 16px 7px 72px;
+  font-size: 14.5px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #1e293b;
+    color: #11ea61;
+    padding-left: 76px;
+  }
+
+  &.active {
+    color: white;
+    background: #1e40af;
+    font-weight: 500;
+  }
+
+  .sub-icon {
+    font-size: 15px;
+    margin-right: 8px;
+    color: #64748b;
+  }
+}
+
+
+/* HIỆU ỨNG HOVER SIÊU ĐẸP – KHÔNG ĐẬM CHỮ, CHỈ NHẸ NHÀNG & SANG TRỌNG */
+$mint: #64ef0e;
+
+/* CẤP 1 – Menu chính */
+.menu-header:hover {
+  background: rgba($mint, 0.18);
+  transform: translateY(-2px);
+
+  .material-icons:first-child {
+    transform: translateX(6px) rotate(8deg) scale(1.18);
+    color: $mint;
+    filter: drop-shadow(0 0 10px rgba($mint, 0.5));
+  }
+
+  .label {
+    color: $mint;
+    transform: translateX(4px);
+    /* ĐÃ BỎ font-weight: 600/700 → chữ không đậm thêm */
+  }
+}
+
+/* CẤP 2 & CẤP 3 – Submenu */
+.submenu-header:hover,
+.submenu-link:hover,
+.submenu-item-level-3:hover {
+  background: rgba($mint, 0.12);
+  transform: translateX(8px);
+
+  .sub-icon {
+    transform: rotate(10deg) scale(1.22);
+    color: $mint;
+    filter: drop-shadow(0 0 8px rgba($mint, 0.6));
+  }
+
+  .sub-label,
+  span:not(.material-icons) {
+    color: $mint;
+    transform: translateX(4px);
+    /* ĐÃ BỎ font-weight → chữ giữ nguyên độ đậm */
+  }
+}
+
+/* Transition mượt khi rời hover */
+.menu-header .material-icons,
+.menu-header .label,
+.submenu-header .sub-icon,
+.submenu-link .sub-icon,
+.submenu-item-level-3 .sub-icon,
+.submenu-header .sub-label,
+.submenu-link .sub-label,
+.submenu-item-level-3 span:not(.material-icons) {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

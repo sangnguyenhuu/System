@@ -1,0 +1,45 @@
+<!-- src/app/sidebar/sidebar.component.html -->
+<nav class="sidebar"> <!-- Sidebar chính, cố định bên trái -->
+  <div class="menu-list"> <!-- Danh sách menu cấp 1 -->
+    <div *ngFor="let item of menuItems" class="menu-item" [class.expanded]="item.expanded"> <!-- Lặp qua từng menu cấp 1 -->
+      
+      <!-- CẤP 1: Header menu chính (SYSTEM, PRODUCTION, QC GROUP...) -->
+      <div class="menu-header" (click)="toggleSubmenu(item)">
+        <span class="material-icons">{{ item.icon }}</span> <!-- Icon menu cấp 1 -->
+        <span class="label">{{ item.label }}</span> <!-- Tên menu cấp 1 -->
+        <span class="material-icons arrow" *ngIf="item.submenu"> <!-- Mũi tên mở/đóng -->
+          {{ item.expanded ? 'expand_less' : 'expand_more' }}
+        </span>
+      </div>
+
+      <!-- SUBMENU CẤP 2 & 3: Chỉ hiện khi menu cấp 1 được mở -->
+      <div class="submenu" *ngIf="item.submenu && item.expanded">
+        <div *ngFor="let sub of item.submenu" class="submenu-item" [class.has-submenu]="sub.submenu" [class.expanded]="sub.expanded"> <!-- Lặp menu cấp 2 -->
+
+          <!-- CẤP 2: Menu có submenu (ví dụ: Quản lý hàng RCRW) -->
+          <div *ngIf="sub.submenu" class="submenu-header" (click)="toggleSubmenu(sub); $event.stopPropagation()">
+            <span class="material-icons sub-icon">{{ sub.icon }}</span> <!-- Icon cấp 2 -->
+            <span class="sub-label">{{ sub.label }}</span> <!-- Tên cấp 2 -->
+            <span class="material-icons arrow"> <!-- Mũi tên cấp 2 -->
+              {{ sub.expanded ? 'expand_less' : 'expand_more' }}
+            </span>
+          </div>
+          
+          <!-- CẤP 2: Menu không có submenu (ví dụ: Assy Return, Dandori Plan...) -->
+          <div *ngIf="!sub.submenu" class="submenu-link" [routerLink]="sub.route" routerLinkActive="active">
+            <span class="material-icons sub-icon">{{ sub.icon }}</span> <!-- Icon -->
+            <span class="sub-label">{{ sub.label }}</span> <!-- Tên -->
+          </div>
+
+          <!-- CẤP 3: 6 menu con của "Quản lý hàng RCRW" -->
+          <div class="submenu-level-3" *ngIf="sub.submenu && sub.expanded">
+            <a *ngFor="let sub3 of sub.submenu" [routerLink]="sub3.route" class="submenu-item-level-3" routerLinkActive="active">
+              <span class="material-icons sub-icon">{{ sub3.icon }}</span> <!-- Icon cấp 3 -->
+              <span class="sub-label">{{ sub3.label }}</span> <!-- Tên cấp 3 -->
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
